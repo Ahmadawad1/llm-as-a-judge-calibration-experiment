@@ -2,6 +2,8 @@
 
 The [machine-readable record](section-8.json) contains all four saved studies from the 10 December 2026 pilot. It records each condition’s run ID, snapshot hash, model digest, rubric, settings, available measures, and scoring coverage. The [synthetic verdicts](synthetic-judgments.csv) can be checked directly against the [published synthetic examples](../data/synthetic/). Browse the examples and verdicts together on the [Hugging Face dataset](https://huggingface.co/datasets/ahmad-awad/llm-judge-calibration-pilot).
 
+Sections 9 and 10 extend these results with failure recall intervals, cross-run consistency, threshold sensitivity and a case-by-case failure log. [Reliability and failure analysis](sections-9-10.md) · [Machine-readable analysis](sections-9-10.json)
+
 ## Main comparison
 
 The reference is the binary pass or fail rating derived from MEMERAG’s expert sentence annotations. An answer passes if all annotated sentences are supported. It fails if at least one annotated sentence is unsupported. Each model scored the same ten answers with the same explicit grounding rule.
@@ -21,7 +23,7 @@ The paired difference was **+30 percentage points for Qwen** across ten distinct
 | **B · Prompt wording** | Qwen matched 9/10 reference ratings with the explicit and example-based prompts, 8/10 with the basic prompt, and 7/10 with the claim-check prompt. Llama missed all three unsupported answers across the four prompts. |
 | **C · RAGAS and DeepEval** | With Qwen, RAGAS matched 6/8 and DeepEval matched 5/8 on their shared scored answers. Two RAGAS outputs were unscored. With Llama, DeepEval caught all three unsupported answers and flagged six of seven supported answers as failures. |
 | **D · Arabic and English** | Across five synthetic pairs, Qwen got 5/5 in each language. Llama got 5/5 in Arabic and 4/5 in English. |
-| **E · Repeatability** | Neither judge changed a verdict across five repeats per answer at temperature 0 and seed 7. |
+| **E · Repeatability** | Neither judge changed a verdict within the five-repeat batch per answer at temperature 0 and seed 7. Llama changed one verdict from the original run to the repeat batch under the same settings. |
 | **F · Answer style** | Adding a polite introduction changed 1/10 Qwen verdicts and 2/10 Llama verdicts. Repeating or formatting the short handbook control as a bullet preserved the Pass verdict for both judges. |
 | **G · Answer order** | Neither judge changed its choice when the two answers swapped places in the fully scored pairs, 4 for Qwen and 3 for Llama. One Llama pair was unscored. |
 | **H · Own-model preference** | Four answer pairs await independent blind review. The controlled result is pending. |

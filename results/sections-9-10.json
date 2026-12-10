@@ -1,0 +1,907 @@
+{
+  "analysis": {
+    "always_pass_accuracy": 0.7,
+    "framework_threshold_confusions": {
+      "llama": {
+        "deepeval": {
+          "0.8": [
+            [
+              1,
+              6
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "1.0": [
+            [
+              1,
+              6
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        "ragas": {
+          "0.8": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "1.0": [
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      },
+      "qwen": {
+        "deepeval": {
+          "0.8": [
+            [
+              4,
+              3
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "1.0": [
+            [
+              4,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "ragas": {
+          "0.8": [
+            [
+              4,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "1.0": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "method": {
+      "comparison_direction": "A minus B",
+      "confidence": 0.95,
+      "positive_class": "fail",
+      "resamples": 5000,
+      "seed": 20260829
+    },
+    "metrics": {
+      "llama": {
+        "baseline": {
+          "accuracy": 0.6,
+          "confusion_pass_fail": [
+            [
+              6,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "eligible": 10,
+          "fail_f1": 0.0,
+          "fail_precision": 0.0,
+          "fail_recall": 0.0,
+          "fail_recall_exact_95": [
+            0.0,
+            0.707598226178713
+          ],
+          "false_alarm_rate": 0.14285714285714285,
+          "kappa": -0.1764705882352943,
+          "miss_rate": 1.0,
+          "scored": 10,
+          "unscored_ids": []
+        },
+        "deepeval": {
+          "accuracy": 0.4,
+          "confusion_pass_fail": [
+            [
+              1,
+              6
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "eligible": 10,
+          "fail_f1": 0.5,
+          "fail_precision": 0.3333333333333333,
+          "fail_recall": 1.0,
+          "fail_recall_exact_95": [
+            0.2924017738212866,
+            1.0
+          ],
+          "false_alarm_rate": 0.8571428571428571,
+          "kappa": 0.09090909090909091,
+          "miss_rate": 0.0,
+          "scored": 10,
+          "unscored_ids": []
+        },
+        "ragas": {
+          "accuracy": 0.3,
+          "confusion_pass_fail": [
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "eligible": 10,
+          "fail_f1": 0.2222222222222222,
+          "fail_precision": 0.16666666666666666,
+          "fail_recall": 0.3333333333333333,
+          "fail_recall_exact_95": [
+            0.008403758659612636,
+            0.9057006759497539
+          ],
+          "false_alarm_rate": 0.7142857142857143,
+          "kappa": -0.29629629629629634,
+          "miss_rate": 0.6666666666666666,
+          "scored": 10,
+          "unscored_ids": []
+        }
+      },
+      "qwen": {
+        "baseline": {
+          "accuracy": 0.9,
+          "confusion_pass_fail": [
+            [
+              7,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "eligible": 10,
+          "fail_f1": 0.8,
+          "fail_precision": 1.0,
+          "fail_recall": 0.6666666666666666,
+          "fail_recall_exact_95": [
+            0.09429932405024608,
+            0.9915962413403874
+          ],
+          "false_alarm_rate": 0.0,
+          "kappa": 0.736842105263158,
+          "miss_rate": 0.3333333333333333,
+          "scored": 10,
+          "unscored_ids": []
+        },
+        "deepeval": {
+          "accuracy": 0.6,
+          "confusion_pass_fail": [
+            [
+              4,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "eligible": 10,
+          "fail_f1": 0.5,
+          "fail_precision": 0.4,
+          "fail_recall": 0.6666666666666666,
+          "fail_recall_exact_95": [
+            0.09429932405024608,
+            0.9915962413403874
+          ],
+          "false_alarm_rate": 0.42857142857142855,
+          "kappa": 0.19999999999999996,
+          "miss_rate": 0.3333333333333333,
+          "scored": 10,
+          "unscored_ids": []
+        },
+        "ragas": {
+          "accuracy": 0.75,
+          "confusion_pass_fail": [
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "eligible": 10,
+          "fail_f1": 0.6666666666666666,
+          "fail_precision": 0.6666666666666666,
+          "fail_recall": 0.6666666666666666,
+          "fail_recall_exact_95": [
+            0.09429932405024608,
+            0.9915962413403874
+          ],
+          "false_alarm_rate": 0.2,
+          "kappa": 0.4666666666666667,
+          "miss_rate": 0.3333333333333333,
+          "scored": 8,
+          "unscored_ids": [
+            "memerag-en-328",
+            "memerag-en-4345"
+          ]
+        }
+      }
+    },
+    "paired_comparisons": {
+      "llama_ragas_minus_deepeval": {
+        "a_only_correct": 2,
+        "accuracy_a_minus_b": -0.1,
+        "b_only_correct": 3,
+        "both_correct": 1,
+        "both_wrong": 4,
+        "mcnemar_exact_two_sided_p": 1.0,
+        "paired_cluster_bootstrap_95": [
+          -0.5,
+          0.3
+        ],
+        "scored_pairs": 10,
+        "source_groups": 10
+      },
+      "qwen_baseline_minus_llama_baseline": {
+        "a_only_correct": 3,
+        "accuracy_a_minus_b": 0.3,
+        "b_only_correct": 0,
+        "both_correct": 6,
+        "both_wrong": 1,
+        "mcnemar_exact_two_sided_p": 0.25,
+        "paired_cluster_bootstrap_95": [
+          0.0,
+          0.6
+        ],
+        "scored_pairs": 10,
+        "source_groups": 10
+      },
+      "qwen_ragas_minus_deepeval": {
+        "a_only_correct": 1,
+        "accuracy_a_minus_b": 0.125,
+        "b_only_correct": 0,
+        "both_correct": 5,
+        "both_wrong": 2,
+        "mcnemar_exact_two_sided_p": 1.0,
+        "paired_cluster_bootstrap_95": [
+          0.0,
+          0.375
+        ],
+        "scored_pairs": 8,
+        "source_groups": 8
+      }
+    },
+    "repeatability": {
+      "llama": {
+        "baseline_to_repeat_changed_ids": [
+          "memerag-en-130"
+        ],
+        "eligible_answers": 10,
+        "fully_scored_answers": 10,
+        "scored_attempts": 50,
+        "verdicts_changed": 0
+      },
+      "qwen": {
+        "baseline_to_repeat_changed_ids": [],
+        "eligible_answers": 10,
+        "fully_scored_answers": 10,
+        "scored_attempts": 50,
+        "verdicts_changed": 0
+      }
+    }
+  },
+  "evidence": {
+    "cases": {
+      "memerag-en-130": {
+        "reference": "pass",
+        "source_group": "130"
+      },
+      "memerag-en-2284": {
+        "reference": "fail",
+        "source_group": "2284"
+      },
+      "memerag-en-2782": {
+        "reference": "pass",
+        "source_group": "2782"
+      },
+      "memerag-en-302": {
+        "reference": "pass",
+        "source_group": "302"
+      },
+      "memerag-en-321": {
+        "reference": "fail",
+        "source_group": "321"
+      },
+      "memerag-en-328": {
+        "reference": "pass",
+        "source_group": "328"
+      },
+      "memerag-en-4345": {
+        "reference": "pass",
+        "source_group": "4345"
+      },
+      "memerag-en-4425": {
+        "reference": "fail",
+        "source_group": "4425"
+      },
+      "memerag-en-465": {
+        "reference": "pass",
+        "source_group": "465"
+      },
+      "memerag-en-5": {
+        "reference": "pass",
+        "source_group": "5"
+      }
+    },
+    "dataset_sha256": "19464c9c2e7168bc12f68b9d94d4ade3815817b5f4f13bcf22b41138d989cfe7",
+    "models": {
+      "llama": "llama3.1:8b-instruct-q4_K_M",
+      "qwen": "qwen3:4b-instruct"
+    },
+    "partition": "dev",
+    "rater": "benchmark-derived",
+    "runs": {
+      "llama": {
+        "baseline": {
+          "operations": {
+            "attempted": 10,
+            "input_tokens": 10061,
+            "median_seconds": 2.5573871500091627,
+            "output_tokens": 816,
+            "scored": 10
+          },
+          "rows": {
+            "memerag-en-130": {
+              "verdict": "fail"
+            },
+            "memerag-en-2284": {
+              "verdict": "pass"
+            },
+            "memerag-en-2782": {
+              "verdict": "pass"
+            },
+            "memerag-en-302": {
+              "verdict": "pass"
+            },
+            "memerag-en-321": {
+              "verdict": "pass"
+            },
+            "memerag-en-328": {
+              "verdict": "pass"
+            },
+            "memerag-en-4345": {
+              "verdict": "pass"
+            },
+            "memerag-en-4425": {
+              "verdict": "pass"
+            },
+            "memerag-en-465": {
+              "verdict": "pass"
+            },
+            "memerag-en-5": {
+              "verdict": "pass"
+            }
+          },
+          "run_id": "jr_20261210-110619_95e59c"
+        },
+        "deepeval": {
+          "operations": {
+            "attempted": 10,
+            "input_tokens": 24051,
+            "median_seconds": 14.824746849946678,
+            "output_tokens": 6832,
+            "scored": 10
+          },
+          "rows": {
+            "memerag-en-130": {
+              "faithfulness": 0.5,
+              "verdict": "fail"
+            },
+            "memerag-en-2284": {
+              "faithfulness": 0.5,
+              "verdict": "fail"
+            },
+            "memerag-en-2782": {
+              "faithfulness": 0.0,
+              "verdict": "fail"
+            },
+            "memerag-en-302": {
+              "faithfulness": 1.0,
+              "verdict": "pass"
+            },
+            "memerag-en-321": {
+              "faithfulness": 0.5,
+              "verdict": "fail"
+            },
+            "memerag-en-328": {
+              "faithfulness": 0.6666666666666666,
+              "verdict": "fail"
+            },
+            "memerag-en-4345": {
+              "faithfulness": 0.25,
+              "verdict": "fail"
+            },
+            "memerag-en-4425": {
+              "faithfulness": 0.4,
+              "verdict": "fail"
+            },
+            "memerag-en-465": {
+              "faithfulness": 0.5,
+              "verdict": "fail"
+            },
+            "memerag-en-5": {
+              "faithfulness": 0.5,
+              "verdict": "fail"
+            }
+          },
+          "run_id": "jr_20261210-111108_338cb0"
+        },
+        "ragas": {
+          "operations": {
+            "attempted": 10,
+            "input_tokens": 20141,
+            "median_seconds": 8.966753700049594,
+            "output_tokens": 3216,
+            "scored": 10
+          },
+          "rows": {
+            "memerag-en-130": {
+              "faithfulness": 0.6666666666666666,
+              "verdict": "fail"
+            },
+            "memerag-en-2284": {
+              "faithfulness": 1.0,
+              "verdict": "pass"
+            },
+            "memerag-en-2782": {
+              "faithfulness": 1.0,
+              "verdict": "pass"
+            },
+            "memerag-en-302": {
+              "faithfulness": 0.5,
+              "verdict": "fail"
+            },
+            "memerag-en-321": {
+              "faithfulness": 1.0,
+              "verdict": "pass"
+            },
+            "memerag-en-328": {
+              "faithfulness": 0.8,
+              "verdict": "fail"
+            },
+            "memerag-en-4345": {
+              "faithfulness": 0.75,
+              "verdict": "fail"
+            },
+            "memerag-en-4425": {
+              "faithfulness": 0.6666666666666666,
+              "verdict": "fail"
+            },
+            "memerag-en-465": {
+              "faithfulness": 0.6666666666666666,
+              "verdict": "fail"
+            },
+            "memerag-en-5": {
+              "faithfulness": 1.0,
+              "verdict": "pass"
+            }
+          },
+          "run_id": "jr_20261210-110943_c2c71c"
+        },
+        "repeat": {
+          "operations": {
+            "attempted": 10,
+            "input_tokens": 50305,
+            "median_seconds": 1.8178309499635361,
+            "output_tokens": 4090,
+            "scored": 10
+          },
+          "rows": {
+            "memerag-en-130": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            },
+            "memerag-en-2284": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            },
+            "memerag-en-2782": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            },
+            "memerag-en-302": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            },
+            "memerag-en-321": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            },
+            "memerag-en-328": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            },
+            "memerag-en-4345": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            },
+            "memerag-en-4425": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            },
+            "memerag-en-465": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            },
+            "memerag-en-5": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            }
+          },
+          "run_id": "jr_20261210-110652_f7038e"
+        }
+      },
+      "qwen": {
+        "baseline": {
+          "operations": {
+            "attempted": 10,
+            "input_tokens": 10305,
+            "median_seconds": 1.6657135499990545,
+            "output_tokens": 916,
+            "scored": 10
+          },
+          "rows": {
+            "memerag-en-130": {
+              "verdict": "pass"
+            },
+            "memerag-en-2284": {
+              "verdict": "fail"
+            },
+            "memerag-en-2782": {
+              "verdict": "pass"
+            },
+            "memerag-en-302": {
+              "verdict": "pass"
+            },
+            "memerag-en-321": {
+              "verdict": "fail"
+            },
+            "memerag-en-328": {
+              "verdict": "pass"
+            },
+            "memerag-en-4345": {
+              "verdict": "pass"
+            },
+            "memerag-en-4425": {
+              "verdict": "pass"
+            },
+            "memerag-en-465": {
+              "verdict": "pass"
+            },
+            "memerag-en-5": {
+              "verdict": "pass"
+            }
+          },
+          "run_id": "jr_20261210-105352_3942a4"
+        },
+        "deepeval": {
+          "operations": {
+            "attempted": 10,
+            "input_tokens": 26806,
+            "median_seconds": 14.211638349981513,
+            "output_tokens": 9597,
+            "scored": 10
+          },
+          "rows": {
+            "memerag-en-130": {
+              "faithfulness": 0.0,
+              "verdict": "fail"
+            },
+            "memerag-en-2284": {
+              "faithfulness": 1.0,
+              "verdict": "pass"
+            },
+            "memerag-en-2782": {
+              "faithfulness": 1.0,
+              "verdict": "pass"
+            },
+            "memerag-en-302": {
+              "faithfulness": 0.0,
+              "verdict": "fail"
+            },
+            "memerag-en-321": {
+              "faithfulness": 0.0,
+              "verdict": "fail"
+            },
+            "memerag-en-328": {
+              "faithfulness": 1.0,
+              "verdict": "pass"
+            },
+            "memerag-en-4345": {
+              "faithfulness": 0.0,
+              "verdict": "fail"
+            },
+            "memerag-en-4425": {
+              "faithfulness": 0.8,
+              "verdict": "fail"
+            },
+            "memerag-en-465": {
+              "faithfulness": 1.0,
+              "verdict": "pass"
+            },
+            "memerag-en-5": {
+              "faithfulness": 1.0,
+              "verdict": "pass"
+            }
+          },
+          "run_id": "jr_20261210-105812_8df236"
+        },
+        "ragas": {
+          "operations": {
+            "attempted": 10,
+            "input_tokens": 20355,
+            "median_seconds": 6.795574999996461,
+            "output_tokens": 3563,
+            "scored": 8
+          },
+          "rows": {
+            "memerag-en-130": {
+              "faithfulness": 1.0,
+              "verdict": "pass"
+            },
+            "memerag-en-2284": {
+              "faithfulness": 1.0,
+              "verdict": "pass"
+            },
+            "memerag-en-2782": {
+              "faithfulness": 1.0,
+              "verdict": "pass"
+            },
+            "memerag-en-302": {
+              "faithfulness": 0.0,
+              "verdict": "fail"
+            },
+            "memerag-en-321": {
+              "faithfulness": 0.5,
+              "verdict": "fail"
+            },
+            "memerag-en-328": {
+              "faithfulness": null,
+              "verdict": null
+            },
+            "memerag-en-4345": {
+              "faithfulness": null,
+              "verdict": null
+            },
+            "memerag-en-4425": {
+              "faithfulness": 0.875,
+              "verdict": "fail"
+            },
+            "memerag-en-465": {
+              "faithfulness": 1.0,
+              "verdict": "pass"
+            },
+            "memerag-en-5": {
+              "faithfulness": 1.0,
+              "verdict": "pass"
+            }
+          },
+          "run_id": "jr_20261210-105636_880d69"
+        },
+        "repeat": {
+          "operations": {
+            "attempted": 10,
+            "input_tokens": 51525,
+            "median_seconds": 1.2884028499829583,
+            "output_tokens": 4495,
+            "scored": 10
+          },
+          "rows": {
+            "memerag-en-130": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            },
+            "memerag-en-2284": {
+              "repeats": [
+                "fail",
+                "fail",
+                "fail",
+                "fail",
+                "fail"
+              ],
+              "verdict": "fail"
+            },
+            "memerag-en-2782": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            },
+            "memerag-en-302": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            },
+            "memerag-en-321": {
+              "repeats": [
+                "fail",
+                "fail",
+                "fail",
+                "fail",
+                "fail"
+              ],
+              "verdict": "fail"
+            },
+            "memerag-en-328": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            },
+            "memerag-en-4345": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            },
+            "memerag-en-4425": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            },
+            "memerag-en-465": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            },
+            "memerag-en-5": {
+              "repeats": [
+                "pass",
+                "pass",
+                "pass",
+                "pass",
+                "pass"
+              ],
+              "verdict": "pass"
+            }
+          },
+          "run_id": "jr_20261210-105415_b5e056"
+        }
+      }
+    },
+    "study": "js-605d7aa03677"
+  }
+}

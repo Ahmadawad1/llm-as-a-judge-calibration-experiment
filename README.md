@@ -2,7 +2,7 @@
 
 ## Executive summary
 
-We tested whether two local AI judges could spot chatbot answers that went beyond their source passages. **A judge can give a steady answer and still make the same mistake every time.** Both judges repeated their decisions across five runs, even on answers they had scored incorrectly.
+We tested whether two local AI judges could spot chatbot answers that went beyond their source passages. **A judge can give a steady answer and still make the same mistake every time.** Both judges repeated some wrong decisions in all five repeats. Llama also changed one verdict between the original run and its repeat batch.
 
 Qwen caught **two of the three unsupported answers** in the pilot. Llama missed all three with the same instructions. Changing the wording or the scoring method also changed some decisions. The comparison used ten MEMERAG examples, so it shows where the judges struggled in this run. The own-model preference check is awaiting blind review. [Results by lab and scoring details](results/README.md)
 
@@ -10,6 +10,7 @@ Qwen caught **two of the three unsupported answers** in the pilot. Llama missed 
 
 - **Try the examples.** Browse the 15 Arabic and English practice examples and the 30 recorded judge verdicts. [Hugging Face dataset](https://huggingface.co/datasets/ahmad-awad/llm-judge-calibration-pilot)
 - **Check the results.** Inspect the scores, sample sizes, settings, and scoring gaps for Labs A–I. [Detailed results](results/README.md) · [Machine-readable results](results/section-8.json)
+- **See where the judges failed.** Sections 9 and 10 measure reliability, quantify uncertainty, and explain the four cases behind the baseline mistakes. [Reliability and failure analysis](results/sections-9-10.md)
 - **Learn the method.** Use the handbook and workbook to set up a calibration study. The handbook screenshot shows an earlier version of the lab. [Word handbook](docs/llm-as-a-judge-guide.docx) · [Study workbook](docs/study-workbook.md)
 
 ## Reproduce the pilot
