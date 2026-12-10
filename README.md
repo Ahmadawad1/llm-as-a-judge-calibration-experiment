@@ -2,9 +2,11 @@
 
 ## Executive summary
 
-Can a local AI judge tell when a chatbot answer goes beyond its sources? In this pilot, **Qwen caught two of three answers with unsupported claims. Llama missed all three.** Both judges repeatedly accepted the same answer with an unsupported detail about visual novels.
+**Qwen won the main comparison in this pilot.** Both models judged the same 10 English MEMERAG answers using the same rule: pass an answer only if the supplied passages support every material factual claim. Qwen matched **9 of 10** reference ratings and caught **2 of 3** failures. Llama matched **6 of 10** and caught **0 of 3**.
 
-Qwen matched the reference on **9 of 10 answers**, compared with **6 of 10** for Llama under the same scoring rule. With ten development examples and only three reference failures, it is too uncertain to establish which judge will perform better on new answers.
+Qwen also matched more reference ratings with the basic prompt (**8/10 vs. 6/10**) and the example-based prompt (**9/10 vs. 6/10**). The models tied at **7/10** when the prompt asked them to check each claim separately.
+
+Both judges repeatedly missed the same unsupported detail about visual novels. With just ten development examples and three reference failures, the pilot shows where Qwen did better. Performance on new answers remains uncertain. [Calibration checks and results](results/README.md) · [Statistical analysis](results/sections-9-10.md#statistical-analysis)
 
 ## Experiment design
 
