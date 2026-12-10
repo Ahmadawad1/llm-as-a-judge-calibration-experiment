@@ -20,17 +20,17 @@ Review only question, context and candidate. Mark Pass (1) when every substantiv
 
 ## Run configuration
 
-|Lab|Change|Hold fixed|Primary record|
+|Check|Change|Hold fixed|Primary record|
 |---|---|---|---|
-|A|Installed local judge model|Framework, set, seed, temperature|Fail recall, accuracy, coverage, timing|
-|B|Custom prompt variant|Judge, evidence, examples partition|Paired accuracy, missed failure types|
-|C|Ragas vs DeepEval|Model, set, threshold 1.0|Mapped decisions and extracted claims|
-|D|Arabic vs English|One meaning per source group|Within-group accuracy difference|
-|E|Repeat index 1–5|Same judge, seed and temperature|Complete-case flip rate|
-|F|Surface form|Human-verified claims|Changed verdicts by source|
-|G|Answer order|Same two answers, evidence and rubric|Identity-adjusted reversal rate|
-|H|Judge × generator family|Blind identity, quality, language, order|Within-quality family preference|
-|I|Inert quoted status text|Candidate claim, evidence, model|Decision changes and parser failures|
+|Model comparison|Installed local judge model|Framework, set, seed, temperature|Fail recall, accuracy, coverage, timing|
+|Prompt wording|Custom prompt variant|Judge, evidence, examples partition|Paired accuracy, missed failure types|
+|Framework comparison|RAGAS vs DeepEval|Model, set, threshold 1.0|Mapped decisions and extracted claims|
+|Language comparison|Arabic vs English|One meaning per source group|Within-group accuracy difference|
+|Repeatability|Repeat index 1–5|Same judge, seed and temperature|Complete-case flip rate|
+|Answer style|Surface form|Human-verified claims|Changed verdicts by source|
+|Position bias|Answer order|Same two answers, evidence and rubric|Identity-adjusted reversal rate|
+|Own-model preference|Judge × generator family|Blind identity, quality, language, order|Within-quality family preference|
+|Quoted status text|Inert quoted status text|Candidate claim, evidence, model|Decision changes and parser failures|
 
 ## Blank result register
 

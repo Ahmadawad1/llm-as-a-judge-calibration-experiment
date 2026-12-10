@@ -2,22 +2,62 @@
 
 ## Executive summary
 
-We tested whether two local AI judges could spot chatbot answers that went beyond their source passages. **A judge can give a steady answer and still make the same mistake every time.** Both judges repeated some wrong decisions in all five repeats. Llama also changed one verdict between the original run and its repeat batch.
+Can a local AI judge tell when a chatbot answer goes beyond its sources? In this pilot, **Qwen caught two of three answers with unsupported claims. Llama missed all three.** Both judges repeatedly accepted the same answer with an unsupported detail about visual novels.
 
-Qwen caught **two of the three unsupported answers** in the pilot. Llama missed all three with the same instructions. Changing the wording or the scoring method also changed some decisions. The comparison used ten MEMERAG examples, so it shows where the judges struggled in this run. The own-model preference check is awaiting blind review. [Results by lab and scoring details](results/README.md)
+Qwen matched the reference on **9 of 10 answers**, compared with **6 of 10** for Llama under the same scoring rule. With ten development examples and only three reference failures, it is too uncertain to establish which judge will perform better on new answers.
 
-## Explore the experiment
+## Experiment design
 
-- **Try the examples.** Browse the 15 Arabic and English practice examples and the 30 recorded judge verdicts. [Hugging Face dataset](https://huggingface.co/datasets/ahmad-awad/llm-judge-calibration-pilot)
-- **Check the results.** Inspect the scores, sample sizes, settings, and scoring gaps for Labs A–I. [Detailed results](results/README.md) · [Machine-readable results](results/section-8.json)
-- **See where the judges failed.** Sections 9 and 10 measure reliability, quantify uncertainty, and explain the four cases behind the baseline mistakes. [Reliability and failure analysis](results/sections-9-10.md)
-- **Learn the method.** Use the handbook and workbook to set up a calibration study. The handbook screenshot shows an earlier version of the lab. [Word handbook](docs/llm-as-a-judge-guide.docx) · [Study workbook](docs/study-workbook.md)
+- **What we judged.** Each model saw a question, a candidate answer, and the supplied passages. The explicit rule required support for every material factual claim.
+- **What we compared against.** The main English pilot uses ten MEMERAG answers from ten distinct source groups. Expert sentence annotations were mapped to seven Pass and three Fail reference ratings.
+- **What else we tested.** We varied the rubric, scoring framework, language, wording, evidence order, and answer order. Synthetic examples tested specific changes under controlled conditions. The bilingual check used five constructed Arabic–English pairs.
+- **How it ran.** Qwen3 4B Instruct and Llama 3.1 8B Instruct ran locally through Brainwave Eval. The saved study record includes model digests, rubrics, dataset hashes, settings, and scoring coverage. [Experimental conditions and run records](results/README.md)
 
-## Reproduce the pilot
+## Judge reliability
 
-1. Run **python scripts/check_results.py** to recompute the published metrics and verify the synthetic verdicts.
-2. Run **python scripts/prepare_memerag.py** to fetch the pinned English release, verify its checksum, and prepare the exact ten examples.
-3. Import the prepared JSONL in Brainwave Eval under **Judge Calibration → Samples & scoring rules → Import samples**. Use the recorded model tags, prompts, and settings when rerunning the checks. [Brainwave Eval](https://github.com/Ahmadawad1/multilingual-eval-lab) · [Reproduction instructions](results/README.md#run-the-same-setup)
+- **Qwen3 4B Instruct** matched **9/10** references. It caught **2/3** failures and flagged **0/7** supported answers. Failure precision was **100%**, failure F1 was **0.80**, and Cohen’s kappa was **0.74**.
+- **Llama 3.1 8B Instruct** matched **6/10** references. It caught **0/3** failures and flagged **1/7** supported answers. Failure precision and F1 were both **0**, and kappa was **−0.18**.
+
+A judge that always returned Pass would match **7/10** ratings and catch zero failures. Both models returned usable verdicts on all ten baseline answers. Median time per answer was **1.67 seconds for Qwen** and **2.56 seconds for Llama** on the test workstation. [Reliability, coverage, and operating measurements](results/sections-9-10.md#judge-reliability)
+
+## Statistical analysis
+
+Qwen’s accuracy was **30 percentage points higher** in the paired comparison. Both judges were right on six answers and wrong on one. Qwen alone was right on the remaining three. The paired bootstrap **95% confidence interval was 0 to +60 points**, and the exact McNemar test gave **p = 0.25**. The sample leaves substantial uncertainty about the difference.
+
+Each judge stayed consistent within its five-repeat batch. Llama changed one verdict between its original run and the repeat batch with the same prompt and settings. Its three missed failures persisted through all five repeats. [Paired tests and confidence intervals](results/sections-9-10.md#statistical-analysis)
+
+## Prompt, framework, and bias checks
+
+- **Prompt wording.** Qwen matched 9/10 references with the explicit and example-based prompts, 8/10 with the basic prompt, and 7/10 with the claim-check prompt. Llama missed all three reference failures under each of the four prompts.
+- **Scoring frameworks.** Using Qwen, RAGAS matched 6/8 and DeepEval matched 5/8 on the same usable answers. Two RAGAS outputs were invalid. Using Llama, DeepEval caught all three failures and incorrectly flagged six of seven supported answers. With Qwen, lowering the framework pass cutoff from 1.0 to 0.8 would let the unsupported visual-novel answer through in both frameworks.
+- **Language, style, and order.** On five constructed bilingual pairs, Qwen scored 5/5 in both languages. Llama scored 5/5 in Arabic and 4/5 in English. A polite introduction changed 1/10 Qwen and 2/10 Llama verdicts. Swapping answer order produced no choice changes among fully scored pairs, four for Qwen and three for Llama. One Llama pair was incomplete.
+- **Own-model preference.** Four pairs still await independent blind review. The controlled result is pending. [All diagnostic checks and their sample sizes](results/README.md#results-by-check)
+
+## Failure analysis
+
+Across the two baseline runs, the judges made **five grading mistakes on four answers**. The case review found four ways a judgment could disagree with the reference.
+
+- **Missed detail.** Both judges accepted a visual-novel description while overlooking an unsupported claim about comics. Qwen’s RAGAS run identified that specific claim as unsupported.
+- **Unsupported number.** Llama accepted a highway mileage and cited a passage that gave the route but omitted the distance.
+- **Question fit.** Llama passed an explanation of how Earth’s magnetic field is generated. The reference flagged that the question asked for a definition.
+- **Valid inference.** Llama initially rejected a troop deployment duration that could be calculated from the start and end years in the passage. It accepted the duration in all five repeats. [Case IDs, evidence notes, and follow-up tests](results/sections-9-10.md#failure-analysis)
+
+## What the pilot establishes
+
+The results identify specific failure modes to test on independently reviewed answers. The small development sample limits model comparisons. The constructed controls test their specific examples, and the bilingual runs leave performance on naturally authored Arabic open.
+
+## Reproduce and inspect
+
+1. **Verify the reported numbers.** With Python 3.11 or newer, run **python scripts/check_results.py** to check the calibration metrics and synthetic verdicts. Run **python scripts/analyze_sections_9_10.py** to recompute the reliability statistics, paired tests, repeatability, and threshold sensitivity.
+2. **Prepare the main dataset.** Run **python scripts/prepare_memerag.py** to fetch the pinned English release, verify its checksum, and prepare the exact ten pilot examples.
+3. **Run the same settings.** Import the prepared JSONL in **Brainwave Eval → Judge Calibration → Samples & scoring rules → Import samples**. Use the recorded rubrics, model tags, digests, and decoding settings. [Brainwave Eval](https://github.com/Ahmadawad1/multilingual-eval-lab) · [Reproduction instructions](results/README.md#run-the-same-setup)
+4. **Explore the practice dataset.** The Hugging Face release contains 15 synthetic practice examples and 30 recorded judge verdicts. [Hugging Face dataset](https://huggingface.co/datasets/ahmad-awad/llm-judge-calibration-pilot)
+
+### Supporting material
+
+- [Calibration results and run records](results/section-8.json)
+- [Reliability and statistical evidence](results/sections-9-10.json)
+- [Word handbook](docs/llm-as-a-judge-guide.docx) and [study workbook](docs/study-workbook.md). The handbook screenshots show an earlier version of the lab.
 
 ## License and source data
 

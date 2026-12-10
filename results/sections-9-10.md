@@ -1,10 +1,10 @@
-# Sections 9 and 10 · Judge reliability and failure analysis
+# Judge reliability, statistical analysis, and failure analysis
 
 **Qwen was the better starting point in this pilot.** It spotted two of the three answers with unsupported claims. Llama missed all three. Both judges accepted the same unsupported detail about visual novels, even across five repeats. Ten answers are enough to find mistakes worth investigating and too few to establish which judge is more reliable on new answers.
 
-This analysis reuses the frozen 10 December 2026 Section 8 runs. The reference ratings come from MEMERAG expert annotations collapsed to one Pass or Fail per answer. The ten English development answers come from ten distinct source groups. Seven pass and three fail. The supported answer variants and blind preferences have their own denominators. [Section 8 results](README.md) · [Study evidence and calculations](sections-9-10.json) · [Pinned MEMERAG source](https://github.com/amazon-science/MEMERAG/tree/aa274f6e1faf8efed80ee41c3dbe24af0103a707)
+This analysis uses the saved runs from the 10 December 2026 judge calibration pilot. The reference ratings come from MEMERAG expert annotations collapsed to one Pass or Fail per answer. The ten English development answers come from ten distinct source groups. Seven pass and three fail. The supported answer variants and blind preferences have their own denominators. [Calibration results](README.md) · [Study evidence and calculations](sections-9-10.json) · [Pinned MEMERAG source](https://github.com/amazon-science/MEMERAG/tree/aa274f6e1faf8efed80ee41c3dbe24af0103a707)
 
-## Section 9 · How reliable were the judges?
+## Judge reliability
 
 ### Agreement with the reference
 
@@ -35,7 +35,7 @@ Both judges produced usable verdicts on all 50 calls in their five-repeat condit
 
 The models ran locally with no paid API charges. Electricity, hardware cost per judgment and peak memory were unmeasured. Latency describes these runs on this workstation.
 
-### How uncertain is the difference?
+## Statistical analysis
 
 Each comparison matches the same answers and uses only pairs with two usable judgments. The 95% percentile intervals resample the ten (or eight) contributing source groups 5,000 times with seed 20260829. Exact two-sided McNemar tests ask whether the two conditions win equally often on the cases where their correctness differs. The framework comparisons are exploratory.
 
@@ -47,13 +47,13 @@ Each comparison matches the same answers and uses only pairs with two usable jud
 
 Only three answers distinguish the two baseline judges on correctness. The exact 95% intervals for failure recall span **9% to 99% for Qwen** and **0% to 71% for Llama**. The intervals describe sampling uncertainty under the stated methods. This development sample gives limited evidence about new source groups, different answer types or production use.
 
-### Checked the framework trade-off
+### Framework and threshold trade-offs
 
 At the recorded 1.0 faithfulness pass threshold, Qwen with RAGAS scored eight answers and matched six. DeepEval matched five of the same eight. Llama with DeepEval caught all three failures and falsely flagged six of seven supported answers. Two Qwen RAGAS responses were invalid, and their outcomes stay unscored in the comparison.
 
 I also rescored the saved framework outputs with an illustrative cutoff of 0.8. Both Qwen framework runs would then pass the visual-novel answer they correctly failed at 1.0. Llama RAGAS would clear one additional supported answer while still missing two of three failures. This is development-set sensitivity analysis. Any deployment cutoff would need to be locked before scoring a separate holdout.
 
-## Section 10 · What went wrong on individual answers?
+## Failure analysis
 
 I reviewed the benchmark note and passages for every baseline disagreement, identified the detail that decided the reference verdict, then checked the saved rationales and related diagnostics. There were **five mistaken judgments on four distinct answers**. The case names and observations below are paraphrased.
 
@@ -69,7 +69,7 @@ I reviewed the benchmark note and passages for every baseline disagreement, iden
 - **Constructed factual errors.** Both judges caught all four intentionally corrupted examples and accepted the one supported example. These controls show that the judges can spot some clear errors. The benchmark misses show where subtler failure types need coverage.
 - **Small wording and evidence changes.** A polite introduction changed 1/10 Qwen verdicts and 2/10 Llama verdicts. Reversing evidence order changed 0/10 and 1/10, respectively. Adding an irrelevant passage changed 0/10 Qwen verdicts and 0/9 usable Llama verdicts, with one Llama response unscored. A changed verdict alone cannot establish the reason for the change.
 - **Structured outputs.** Qwen RAGAS left 2/10 answers unscored. One response failed to provide aligned verdicts for the extracted claims and one produced a value outside the required 0/1 verdicts. Llama also returned a missing binary verdict on one answer under each of the irrelevant-passage and hedged-wording conditions. These are coverage failures.
-- **Other bias checks.** Neither judge changed its choice on fully scored order swaps (Qwen 0/4, Llama 0/3, with one incomplete Llama pair). Both retained Fail in the one quoted-status check. The bilingual result comes from five constructed pairs. Own-family preference still needs independent blind choices. The denominators measure each specific check. They do not estimate how often its suspected cause occurs in general. [Section 8 conditions and coverage](README.md)
+- **Other bias checks.** Neither judge changed its choice on fully scored order swaps (Qwen 0/4, Llama 0/3, with one incomplete Llama pair). Both retained Fail in the one quoted-status check. The bilingual result comes from five constructed pairs. Own-family preference still needs independent blind choices. The denominators measure each specific check. They do not estimate how often its suspected cause occurs in general. [Diagnostic checks and scoring coverage](README.md#results-by-check)
 
 ### Decision for the next study
 
